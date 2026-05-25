@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TourGuide.Views.AttractionDetailPage"
+             Title="{Binding Attraction.Name}"
+             BackgroundColor="#f5f5f5">
+
+    <ScrollView>
+        <StackLayout Padding="0" Spacing="16">
+            <!-- Attraction Image -->
+            <Image Source="{Binding Attraction.ImageUrl}"
+                   Aspect="AspectFill"
+                   HeightRequest="300"/>
+
+            <!-- Attraction Details -->
+            <StackLayout Padding="16" Spacing="16">
+                <!-- Name -->
+                <Label Text="{Binding Attraction.Name}"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="#333"/>
+
+                <!-- History -->
+                <Frame BorderColor="#ddd" CornerRadius="8" HasShadow="True" Padding="16">
+                    <StackLayout Spacing="8">
+                        <Label Text="История"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#333"/>
+                        <Label Text="{Binding Attraction.History}"
+                               FontSize="13"
+                               TextColor="#555"
+                               LineBreakMode="WordWrap"/>
+                    </StackLayout>
+                </Frame>
+
+                <!-- Description -->
+                <Frame BorderColor="#ddd" CornerRadius="8" HasShadow="True" Padding="16">
+                    <StackLayout Spacing="8">
+                        <Label Text="Описание"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#333"/>
+                        <Label Text="{Binding Attraction.ShortDescription}"
+                               FontSize="13"
+                               TextColor="#555"
+                               LineBreakMode="WordWrap"/>
+                    </StackLayout>
+                </Frame>
+
+                <!-- Working Hours -->
+                <Frame BorderColor="#ddd" CornerRadius="8" HasShadow="True" Padding="16">
+                    <StackLayout Spacing="8">
+                        <Label Text="Часы работы"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="#333"/>
+                        <Label Text="{Binding Attraction.WorkingHours}"
+                               FontSize="13"
+                               TextColor="#007AFF"
+                               FontAttributes="Bold"/>
+                    </StackLayout>
+                </Frame>
+
+                <!-- Price -->
+                <Frame BorderColor="#ddd" 
+                       CornerRadius="8" 
+                       HasShadow="True" 
+                       Padding="16"
+                       IsVisible="{Binding Attraction.TicketPrice, Converter={StaticResource NotNullOrEmptyConverter}}">
+                    <StackLayout Spacing="8">
+                        <Label Text="Стоимость входа"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="#333"/>
+                        <Label FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#28a745">
+                            <Label.Text>
+                                <MultiBinding StringFormat="{0} {1}">
+                                    <Binding Path="Attraction.TicketPrice"/>
+                                    <Binding Path="Attraction.Currency"/>
+                                </MultiBinding>
+                            </Label.Text>
+                        </Label>
+                    </StackLayout>
+                </Frame>
+            </StackLayout>
+
+            <!-- Loading Indicator -->
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                              IsVisible="{Binding IsLoading}"
+                              Color="#007AFF"
+                              VerticalOptions="Center"/>
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

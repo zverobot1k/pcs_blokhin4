@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="TourGuide.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:TourGuide.Views">
+
+    <TabBar>
+        <ShellContent
+            Title="Города"
+            Icon="city_icon.png"
+            ContentTemplate="{DataTemplate local:CitiesPage}"
+            Route="cities" />
+    </TabBar>
+
+    <Shell.Routes>
+        <Route Route="citydetail" Shell.PresentationMode="Modal">
+            <Route.ContentTemplate>
+                <DataTemplate>
+                    <NavigationPage>
+                        <local:CityDetailPage />
+                    </NavigationPage>
+                </DataTemplate>
+            </Route.ContentTemplate>
+        </Route>
+        <Route Route="attractiondetail" Shell.PresentationMode="Modal">
+            <Route.ContentTemplate>
+                <DataTemplate>
+                    <NavigationPage>
+                        <local:AttractionDetailPage />
+                    </NavigationPage>
+                </DataTemplate>
+            </Route.ContentTemplate>
+        </Route>
+    </Shell.Routes>
+</Shell>

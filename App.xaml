@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Application
+    x:Class="TourGuide.App"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converters="clr-namespace:TourGuide.Converters">
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <Color x:Key="PageBackgroundColor">#f5f5f5</Color>
+            <Color x:Key="PrimaryColor">#007AFF</Color>
+            <Color x:Key="SecondaryColor">#666</Color>
+            <Color x:Key="TextColor">#333</Color>
+            
+            <converters:NotNullOrEmptyConverter x:Key="NotNullOrEmptyConverter"/>
+            <converters:InverseBoolConverter x:Key="InverseBoolConverter"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

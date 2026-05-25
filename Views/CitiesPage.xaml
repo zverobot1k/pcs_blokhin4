@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TourGuide.Views.CitiesPage"
+             Title="Города России"
+             BackgroundColor="#f5f5f5">
+
+    <Grid RowDefinitions="auto,*" Padding="0">
+        <!-- Search Bar -->
+        <StackLayout Padding="16" Spacing="12" BackgroundColor="White">
+            <Entry x:Name="SearchEntry"
+                   Placeholder="Поиск города..."
+                   PlaceholderColor="#999"
+                   Text="{Binding SearchText}"
+                   FontSize="14"
+                   Padding="12"
+                   BackgroundColor="#f0f0f0"
+                   CornerRadius="8"
+                   ClearButtonVisibility="WhileEditing"/>
+
+            <Button Text="Поиск" 
+                    Command="{Binding SearchCommand}"
+                    BackgroundColor="#007AFF"
+                    TextColor="White"
+                    CornerRadius="8"
+                    Padding="12"/>
+        </StackLayout>
+
+        <!-- Cities List -->
+        <RefreshView Grid.Row="1" Command="{Binding LoadCitiesCommand}" IsRefreshing="{Binding IsLoading}">
+            <CollectionView ItemsSource="{Binding Cities}"
+                           SelectionMode="Single"
+                           SelectionChanged="OnCitySelected"
+                           SelectionChangedCommand="{Binding SelectCityCommand}"
+                           SelectionChangedCommandParameter="{Binding SelectedItem, Source={RelativeSource Self}}"
+                           Padding="8">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="8"/>
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BorderColor="#ddd" 
+                               CornerRadius="12" 
+                               HasShadow="True"
+                               Margin="8"
+                               Padding="0">
+                            <Grid ColumnDefinitions="120,*" RowDefinitions="*" Spacing="12" Padding="12">
+                                <!-- City Image -->
+                                <Image Grid.Column="0"
+                                       Source="{Binding ImageUrl}"
+                                       Aspect="AspectFill"
+                                       CornerRadius="8"
+                                       WidthRequest="120"
+                                       HeightRequest="120"/>
+
+                                <!-- City Info -->
+                                <StackLayout Grid.Column="1" Spacing="6">
+                                    <Label Text="{Binding Name}"
+                                           FontSize="18"
+                                           FontAttributes="Bold"
+                                           TextColor="#333"/>
+
+                                    <Label Text="{Binding Region}"
+                                           FontSize="12"
+                                           TextColor="#666"/>
+
+                                    <Label Text="{Binding ShortDescription}"
+                                           FontSize="13"
+                                           TextColor="#555"
+                                           LineBreakMode="TailTruncation"
+                                           MaxLines="2"/>
+
+                                    <Label FontSize="12"
+                                           TextColor="#999">
+                                        <Label.Text>
+                                            <MultiBinding StringFormat="Население: {0:N0}">
+                                                <Binding Path="Population"/>
+                                            </MultiBinding>
+                                        </Label.Text>
+                                    </Label>
+                                </StackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <!-- Error Message -->
+        <StackLayout Grid.Row="1" 
+                    IsVisible="{Binding HasError}"
+                    Padding="20"
+                    Spacing="12"
+                    VerticalOptions="Center">
+            <Label Text="Ошибка"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="Red"
+                   HorizontalTextAlignment="Center"/>
+            <Label Text="{Binding ErrorMessage}"
+                   TextColor="#666"
+                   HorizontalTextAlignment="Center"
+                   LineBreakMode="WordWrap"/>
+        </StackLayout>
+
+        <!-- Loading Indicator -->
+        <ActivityIndicator Grid.Row="1"
+                          IsRunning="{Binding IsLoading}"
+                          IsVisible="{Binding IsLoading}"
+                          Color="#007AFF"
+                          VerticalOptions="Center"/>
+    </Grid>
+</ContentPage>
